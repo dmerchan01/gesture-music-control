@@ -1,0 +1,6 @@
+gesture,margin,frames,hand_frames,detect_pct,mp_median_ms,mp_p95_ms,saved
+palm,0.2,154,154,100.0,28.1,31.9,6
+dislike,0.2,167,167,100.0,28.1,31.7,6
+peace,0.2,178,178,100.0,28.6,35.2,6
+one,0.2,204,204,100.0,31.9,33.6,7
+no_gesture,0.2,172,148,86.0,29.6,34.6,5

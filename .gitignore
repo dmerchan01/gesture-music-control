@@ -1,0 +1,15 @@
+# entornos y cachés
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# datos derivados de HaGRIDv2 (se regeneran con los scripts)
+data/
+
+# modelos: se publican como GitHub Release, no en git
+pi/models/
+
+# solo en la Pi: música con derechos de autor y capturas de cámara (salen personas)
+pi/Songs/
+pi/results/mp_test/*/*/
+pi/results/preview/

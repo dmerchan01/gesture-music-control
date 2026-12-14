@@ -1,0 +1,65 @@
+{
+  "info": {
+    "host": "diegohmr",
+    "model": "Raspberry Pi 5 Model B Rev 1.0",
+    "machine": "aarch64",
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "onnxruntime": "1.32.0",
+    "scikit-image": "0.26.0",
+    "pillow": "13.0.0",
+    "governor": "ondemand",
+    "threads": 1,
+    "date": "2026-12-06T17:20:19"
+  },
+  "equivalence": {
+    "HOG+SVM": {
+      "same_pred_pct": 100.0,
+      "max_abs_diff": 7.993605777301127e-15
+    },
+    "CNN": {
+      "same_pred_pct": 100.0,
+      "max_abs_diff": 4.00543212890625e-05
+    }
+  },
+  "latency": {
+    "HOG+SVM": {
+      "median_ms": 1.5066839999917647,
+      "p95_ms": 1.5973638501009189,
+      "mean_ms": 1.51772108199566,
+      "min_ms": 1.4416859999073495,
+      "max_ms": 2.0011840001643577,
+      "runs": 500,
+      "warmup": 20,
+      "state_before": {
+        "temp": "temp=54.9'C",
+        "throttled": "throttled=0x0",
+        "arm_freq": "frequency(0)=2400033792"
+      },
+      "state_after": {
+        "temp": "temp=54.3'C",
+        "throttled": "throttled=0x0",
+        "arm_freq": "frequency(0)=2400030464"
+      }
+    },
+    "CNN": {
+      "median_ms": 5.474798500017641,
+      "p95_ms": 5.730332900031954,
+      "mean_ms": 5.504016070003672,
+      "min_ms": 5.392616000108319,
+      "max_ms": 5.999776999942696,
+      "runs": 500,
+      "warmup": 20,
+      "state_before": {
+        "temp": "temp=52.1'C",
+        "throttled": "throttled=0x0",
+        "arm_freq": "frequency(0)=1500019456"
+      },
+      "state_after": {
+        "temp": "temp=54.9'C",
+        "throttled": "throttled=0x0",
+        "arm_freq": "frequency(0)=2400023808"
+      }
+    }
+  }
+}

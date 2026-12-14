@@ -1,0 +1,18 @@
+# Training PC (tested with Python 3.14.10 on Linux).
+# PyTorch was installed for ROCm (AMD GPU):
+#   pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/rocm10.0
+# For an NVIDIA GPU or CPU, install the matching torch/torchvision build from pytorch.org instead.
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.4
+pandas==3.1.2
+pillow==13.0.0
+scikit-learn==1.9.1
+scikit-image==0.26.0
+matplotlib==3.11.2
+tqdm==4.70.1
+joblib==1.6.0
+onnx==1.23.2
+onnxruntime==1.32.0
+jupyterlab==4.6.7
+ipykernel==7.4.0
