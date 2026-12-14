@@ -110,15 +110,17 @@ jupyter lab 05_test_evaluation.ipynb 06_brightness.ipynb
 
 Seeds: CNN 0, 1, 2; the SVM and the bootstrap use 0.
 
-## 4. Pretrained models
+## 4. Trained models
 
-The trained models are attached to the [GitHub Release](../../releases):
+The two trained models, plus two supporting files, are attached to the
+[GitHub Release](https://github.com/dmerchan01/gesture-music-control/releases/tag/v1.0):
 
 | File | Contents |
 |---|---|
 | `gesture_cnn.onnx` | MobileNetV3-Small (seed 0), fp32, ImageNet normalization inside the graph; input `uint8 (1, 128, 128, 3)` |
 | `hog_svm.npz` | StandardScaler and linear SVM as arrays (mean, scale, coef, intercept) plus the HOG parameters |
-| `samples.npz` | 500 validation crops with the PC's reference predictions, used to check the Pi |
+| `samples.npz` | Not a model: 500 validation crops with the PC's reference predictions, used to check the Pi |
+| `hand_landmarker.task` | Not trained here: MediaPipe's hand landmarker, used by the demo |
 
 Place them in `pi/models/`.
 
