@@ -1,0 +1,19 @@
+# User-level MPD configuration for the gesture demo.
+# Copy to ~/.config/mpd/mpd.conf and point music_directory to your own music folder.
+music_directory    "~/gesture-control/pi/Songs"
+playlist_directory "~/.config/mpd/playlists"
+db_file            "~/.local/state/mpd/database"
+state_file         "~/.local/state/mpd/state"
+sticker_file       "~/.local/state/mpd/sticker.sql"
+log_file           "syslog"
+
+bind_to_address    "127.0.0.1"
+port               "6600"
+auto_update        "yes"
+restore_paused     "yes"
+
+audio_output {
+    type       "pipewire"
+    name       "PipeWire (Bluetooth speaker)"
+    mixer_type "software"   # PipeWire's own mixer lost the volume while playback was stopped
+}

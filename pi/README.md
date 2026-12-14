@@ -16,14 +16,19 @@ AI Camera (Sony IMX500, used as a normal camera) and a Bluetooth speaker.
 
 ## 1. Environment
 
+`python3-picamera2` comes preinstalled on Raspberry Pi OS (version 0.3.37 was used); the IMX500
+firmware package `imx500-all` is **not** needed to use the AI Camera as a normal camera.
+
 ```bash
-sudo apt install python3-picamera2 mpd mpc
+sudo apt install mpd mpc
 python3 -m venv --system-site-packages .venv     # system packages give access to picamera2
-.venv/bin/pip install -r requirements-pi.txt
-.venv/bin/pip install mediapipe opencv-contrib-python   # only for the camera scripts and the demo
+.venv/bin/pip install -r requirements-pi.txt     # enough for the latency benchmark
+.venv/bin/pip install mediapipe==1.3.0 opencv-contrib-python==5.1.0.95   # camera scripts and demo
 ```
 
-<!-- TODO: confirm the apt packages and the exact versions against pi_return/pip-freeze-pi.txt -->
+Exact versions of every package in the venv are in `requirements-pi-lock.txt`. Run the scripts with
+`.venv/bin/python` (the system Python lacks `cv2`). MediaPipe 1.3.0 no longer ships the legacy
+`mp.solutions` API; the scripts use the Tasks API (`HandLandmarker`).
 
 Place the models from the GitHub Release in `models/`: `gesture_cnn.onnx`, `hog_svm.npz`,
 `samples.npz`. Also add MediaPipe's hand landmarker model:
@@ -33,7 +38,9 @@ wget -O models/hand_landmarker.task \
   https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
 ```
 
-<!-- TODO: confirm the URL with pi_return/NOTAS.md -->
+The URL points to `latest`, so it may serve a newer model in the future. The exact file we used
+(7,819,105 bytes, downloaded on 2026-12-06) is also attached to the Release, with SHA-256
+`fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1`.
 
 ## 2. Latency benchmark (O3)
 
@@ -52,21 +59,36 @@ temperature, throttling flags, and clock frequency. Our results are in `results/
 
 ## 3. Music player (MPD)
 
-MPD runs as a **user** service (`systemctl --user enable --now mpd`; disable the system-wide
-`mpd.service`). It plays local files from a music folder through PipeWire on the Bluetooth speaker.
-Use the software mixer: PipeWire's mixer lost the volume when playback was stopped.
+MPD runs as a **user** service and plays local files through PipeWire on a Bluetooth speaker. The
+Pi 5 has audio only over HDMI, so the speaker is needed.
 
-<!-- TODO: add the mpd.conf template from pi_return/ -->
+```bash
+sudo systemctl disable --now mpd.service mpd.socket      # the system-wide instance is not used
+mkdir -p ~/.config/mpd/playlists ~/.local/state/mpd
+cp mpd.conf.example ~/.config/mpd/mpd.conf               # edit music_directory if needed
+systemctl --user enable --now mpd
+mpc update
+```
+
+Pair the speaker once with `bluetoothctl` (`scan on`, then `pair`, `trust`, and `connect` with its
+address). Put your own music in the folder set by `music_directory`; no music is included in this
+repository. The template uses MPD's software mixer, because PipeWire's mixer lost the volume while
+playback was stopped.
 
 ## 4. Camera and live demo
+
+The AI Camera has a **manual-focus** lens: remove the protective cover and turn the lens ring while
+`camera_preview.py` shows the sharpness meter.
 
 ```bash
 .venv/bin/python camera_preview.py         # focus the lens by hand (q to quit)
 .venv/bin/python demo.py --dry-run         # shows the recognized commands without sending them
-.venv/bin/python demo.py                   # sends the commands to MPD
+.venv/bin/python demo.py                   # the tested configuration: all defaults
 ```
 
-<!-- TODO: exact demo command from pi_return/NOTAS.md -->
+The defaults are `--margin 0.4 --threshold 15 --frames 5 --cooldown 1.0 --threads 1` at 640×480.
+`like` reaches the threshold less often than the other gestures; `--thr like=8` lowers its threshold
+(not tuned). The `d` key toggles dry-run mode while the demo runs.
 
 | Gesture | Action | Command |
 |---|---|---|
