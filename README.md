@@ -19,6 +19,25 @@ demo maps gestures to music-player commands.
 The CNN improves balanced accuracy by **+4.05 pp** (95% subject-bootstrap CI [3.73, 4.38]) and
 meets the predeclared latency budget of 50 ms. Full details are in the report.
 
+## Quick start (5 minutes, any CPU)
+
+Runs both trained models on 500 HaGRIDv2 validation crops included in the Release. It needs no
+dataset, GPU, camera, or Raspberry Pi; the models are downloaded automatically.
+
+```bash
+git clone https://github.com/dmerchan01/gesture-music-control.git
+cd gesture-music-control
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r pi/requirements-pi.txt matplotlib
+python quick_start.py --save examples.png
+```
+
+It prints the accuracy of each model, the time per crop, and a check that the scores match those
+computed on the training PC. With `--save`, it also writes a grid of crops with both predictions.
+Expected output: CNN 99.8% (1 error in 500), HOG + SVM 96.0% (20 errors), and 100% the same
+predictions as the PC for both. These are validation crops; the report's test results come from
+the full test split (section 3).
+
 ## Repository layout
 
 | Path | Contents |
@@ -29,6 +48,7 @@ meets the predeclared latency budget of 50 ms. Full details are in the report.
 | `cnn_data.py`, `train_cnn.py` | O2: data pipeline, augmentations, and MobileNetV3-Small training |
 | `predict.py` | Scores of both models on a split (test only with `--test`) |
 | `export_models.py` | Exports both models for the Pi and checks that the outputs match |
+| `quick_start.py` | Runs both trained models on 500 sample crops on any CPU (see Quick start) |
 | `01`–`06_*.ipynb` | Data exploration, SVM selection, CNN analysis, thresholds, test evaluation, brightness analysis |
 | `figures/` | Figures produced by the notebooks |
 | `pi/` | Raspberry Pi code: inference pipelines, latency benchmark, MediaPipe tests, live demo |
